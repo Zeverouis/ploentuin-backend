@@ -27,6 +27,12 @@ class PlannerItemCatalogServiceTest {
     private PlannerItemCatalogService service;
 
     @Test
+    void testConstructorAndCoverage() {
+        PlannerItemCatalogService explicitService = new PlannerItemCatalogService(catalogRepository);
+        assertNotNull(explicitService);
+    }
+
+    @Test
     void testCreateItem() {
         PlannerItemCatalog item = new PlannerItemCatalog();
         item.setName("Tomato");
