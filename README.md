@@ -36,6 +36,15 @@ Mogelijk is het nodig om de net aangemaakte database te refreshen (in pgAdmin of
 spring.datasource.username={username}  
 spring.datasource.password={password}  
 <br/>De tabellen worden automatisch aangemaakt (en ook ge-refreshed bij heropstart).
+<br>
+<br> Om de tests uit de voeren ga je naar src/test/java/nl.ploentuin/(integrationtest of servicetest).
+<br> Open een van de tests.
+<br> Om de test te runnen heb je 3 opties.
+<br> 1: Selecteer rechtsboven (naast de grote groene pijl) Current File i.p.v PloentuinApplication en klik op de grote groene pijl.
+<br> 2: Links naast class [testnaam] klik op de kleine groene pijl. Klik 'run [testnaam]'.
+<br> 3: Met een van de tests geopend, druk ctrl+shift+F10 in tegelijkertijd.
+<br>
+<br> Zie vervolgens dat alle testen groen kleuren (success!).
 
 <br/><br/>**Postman:**
 
