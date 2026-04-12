@@ -140,7 +140,7 @@ Wachtwoord voor alle users: Password123
 <br/><br/><br/>
 
 **Gmail:**
-<br/>Voor het verzenden van emails vanuit 'de website' is er gebruik gemaakt van Javamailsender. 
+<br/>Voor het verzenden van emails vanuit 'de website' is er gebruik gemaakt van Javamailsender.
 <br/>Het emailadress en het wachtwoord daarvan vind je in de application.properties om het leven wat makkelijker te maken.
 In een 'echte' applicatie had dit nooit in de code zelf gestaan maar had je het gekregen in een van de word documenten.
 Uiteraard staat het je vrij om je eigen email adress te gebruiken om het te testen!
