@@ -55,7 +55,7 @@ class EmailServiceTest {
 
 
     @Test
-    void testSendPasswordResetEmailThrows() throws Exception {
+    void testSendPasswordResetEmailThrows() {
 
         when(javaMailSender.createMimeMessage()).thenReturn(mimeMessage);
 
