@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Getter
 @Setter
 @AllArgsConstructor
@@ -16,4 +18,5 @@ public class CreatePlannerDto {
 
     private int rows;
     private int columns;
+    private List<PlannerItemPlacementDto> items;
 }
