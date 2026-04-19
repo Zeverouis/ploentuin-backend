@@ -20,7 +20,7 @@ public class EmailService {
             MimeMessage message = javaMailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true);
 
-            String link = "https://ploentuin.nl/reset?token=" + resetToken;
+            String link = "http://localhost:5173/reset?token=" + resetToken;
             String html = "<p>Hey hey!</p>"
                     + "<p>Klik op de link om je wachtwoord te resette:</p>"
                     + "<a href=\"" + link + "\">Reset Password</a>";
@@ -40,7 +40,7 @@ public class EmailService {
             MimeMessage message = javaMailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true);
 
-            String link = "https://ploentuin.nl/verify?token=" + verificationToken;
+            String link = "http://localhost:5173/verify?token=" + verificationToken;
             String html = "<p>Hey hey, welkom bij Ploentuin!</p>"
                     + "<p>Klik op de link om je email te verifiëren zodat je mee kan doen op het forum:</p>"
                     + "<a href=\"" + link + "\">Verifieer email</a>";
