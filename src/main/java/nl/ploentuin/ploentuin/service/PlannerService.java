@@ -76,7 +76,23 @@ public class PlannerService {
                 : new Planner(title, dto.getRows(), dto.getColumns());
 
         Planner savedPlanner = plannerRepository.save(planner);
-        return toInfoDto(savedPlanner, Collections.emptyList());
+
+        if (dto.getItems() != null) {
+            for (PlannerItemPlacementDto itemDto : dto.getItems()) {
+                PlannerItemPlacement placement = new PlannerItemPlacement();
+                placement.setPlanner(planner);
+                placement.setCatalogItem(
+                        catalogRepository.findById(itemDto.getCatalogItem().getId())
+                                .orElseThrow(() -> new IllegalArgumentException("Catalog item niet gevonden"))
+                );
+                placement.setRow(itemDto.getRow());
+                placement.setColumn(itemDto.getColumn());
+                placementRepository.save(placement);
+            }
+        }
+
+        List<PlannerItemPlacement> placements = placementRepository.findAllByPlannerOrderByRowAscColumnAsc(savedPlanner);
+        return toInfoDto(savedPlanner, placements);
     }
 
 
