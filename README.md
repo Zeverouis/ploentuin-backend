@@ -61,7 +61,7 @@ Wachtwoord voor alle users: Password123
 | /register                   | Post       | None     | Account creatie                         | Verify-email token word hiermee ook verstuurd die nodig is bij het 'token' van die endpoint. |
 | /login                      | Post       | None     | Account login                           | Hiermee verkrijg je de nodige bearertoken voor andere endpoints.                             |
 | /reset-password             | Post       | None     | Nieuw wachtwoord aanmaken               | Gebruik token verkregen van forgot-password                                                  |
-| /forgot-password            | Post       | None     | Wachtwoord vergeten                     | Params value verander email                                                                  |
+| /forgot-password            | Post       | None     | Wachtwoord vergeten                     | Verstuurd token voor reset-password                                                          |
 | /verify-email               | Post       | None     | E-mail verificatie                      | Nodig voor forum-endpoints.  <br>Token van de verificatie email gebruiken                    |
 | /all                        | Get        | Bearer   | Alle e-mail geverifiërde users ophalen  | Bearertoken moet van admin zijn.                                                             |
 | /public/{username}          | Get        | None     | Haal een user op, publiekelijk          | Dit haalt niet de volledige user op                                                          |

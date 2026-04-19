@@ -67,9 +67,9 @@ public class UserController {
     }
 
     @PostMapping("/forgot-password")
-    public ResponseEntity<?> forgotPassword(@RequestParam String email) {
+    public ResponseEntity<?> forgotPassword(@RequestBody ForgotPasswordDto dto) {
         try {
-            userService.sendPasswordReset(email);
+            userService.sendPasswordReset(dto.getEmail());
             return ResponseHelper.ok(null, "Password reset token verstuurd!");
         } catch (IllegalArgumentException e) {
             return ResponseHelper.notFound(e.getMessage());
