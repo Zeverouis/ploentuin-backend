@@ -55,7 +55,7 @@ class EmailServiceTest {
 
 
     @Test
-    void testSendPasswordResetEmailThrows() {
+    void testSendPasswordResetEmailThrowsOnEnd() {
 
         when(javaMailSender.createMimeMessage()).thenReturn(mimeMessage);
 
@@ -67,7 +67,7 @@ class EmailServiceTest {
     }
 
     @Test
-    void testSendVerificationEmailThrows() {
+    void testSendVerificationEmailThrowsOnEnd() {
         when(javaMailSender.createMimeMessage()).thenReturn(mimeMessage);
 
         doThrow(new MailSendException("fail")).when(javaMailSender).send(mimeMessage);
@@ -75,6 +75,28 @@ class EmailServiceTest {
         assertThrows(RuntimeException.class, () ->
                         emailService.sendVerificationEmail("fail@example.com", "token456")
 
+        );
+    }
+
+    @Test
+    void testSendPasswordResetEmailThrowsOnStart() {
+        when(javaMailSender.createMimeMessage()).thenAnswer(invocation -> {
+            throw new jakarta.mail.MessagingException("Early failure");
+        });
+
+        assertThrows(RuntimeException.class, () ->
+                emailService.sendPasswordResetEmail("fail@example.com", "token123")
+        );
+    }
+
+    @Test
+    void testSendVerificationEmailThrowsOnStart() {
+        when(javaMailSender.createMimeMessage()).thenAnswer(invocation -> {
+            throw new jakarta.mail.MessagingException("Early failure");
+        });
+
+        assertThrows(RuntimeException.class, () ->
+                emailService.sendVerificationEmail("fail@example.com", "token456")
         );
     }
 }
