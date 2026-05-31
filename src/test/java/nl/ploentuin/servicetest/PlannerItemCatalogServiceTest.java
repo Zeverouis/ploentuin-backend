@@ -35,13 +35,21 @@ class PlannerItemCatalogServiceTest {
     @Test
     void testCreateItem() {
         PlannerItemCatalog item = new PlannerItemCatalog();
+        item.setId(1);
         item.setName("Tomato");
+        item.setColour("red");
+        item.setImageUrl(null);
+        item.setType(PlannerItemCatalog.PlannerItemType.VEGETABLES);
         when(catalogRepository.save(item)).thenReturn(item);
 
         var dto = service.createItem(item);
 
         assertNotNull(dto);
+        assertEquals(1, dto.getId());
         assertEquals("Tomato", dto.getName());
+        assertEquals("red", dto.getColour());
+        assertNull(dto.getImageUrl());
+        assertEquals(PlannerItemCatalog.PlannerItemType.VEGETABLES, dto.getType());
         verify(catalogRepository, times(1)).save(item);
     }
 
@@ -106,5 +114,23 @@ class PlannerItemCatalogServiceTest {
         when(catalogRepository.existsById(99)).thenReturn(false);
 
         assertThrows(IllegalArgumentException.class, () -> service.deleteItem(99));
+    }
+
+    @Test
+    void testGetAllItemsEmpty() {
+        when(catalogRepository.findAll()).thenReturn(List.of());
+
+        List<PlannerItemCatalogDto> items = service.getAllItems();
+        assertTrue(items.isEmpty());
+    }
+
+    @Test
+    void testGetItemsByTypeEmpty() {
+        when(catalogRepository.findAllByType(PlannerItemCatalog.PlannerItemType.VEGETABLES))
+                .thenReturn(List.of());
+
+        List<PlannerItemCatalogDto> items = service.getItemsByType(PlannerItemCatalog.PlannerItemType.VEGETABLES);
+
+        assertTrue(items.isEmpty());
     }
 }
